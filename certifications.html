@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Certifications | Rangineedi Ratna Kishore</title>
+    
+    <!-- Font Awesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: '#cbd5e1',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                700: '#334155',
+                800: '#1e293b',
+                900: '#0f172a',
+                950: '#020617'
+              },
+              electricBlue: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+                950: '#172554'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+    
+    <!-- Sticky Glassmorphic Header -->
+    <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          
+          <!-- Monogram Logo -->
+          <div class="flex-shrink-0">
+            <a href="index.html" class="flex items-center space-x-2 group">
+              <span class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-100 flex items-center justify-center text-white dark:text-slate-900 font-bold text-lg shadow-sm group-hover:shadow-md transition-all duration-300 transform group-hover:scale-105">
+                RRK
+              </span>
+              <span class="font-heading font-bold text-lg tracking-tight hidden sm:block text-slate-900 dark:text-white group-hover:text-electric-600 dark:group-hover:text-electric-400 transition-colors">
+                Ratna Kishore
+              </span>
+            </a>
+          </div>
+          
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-1 lg:space-x-2 text-sm font-medium">
+            <a href="index.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Home</a>
+            <a href="about.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">About</a>
+            <a href="skills.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Skills</a>
+            <a href="projects.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Projects</a>
+            <a href="certifications.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Certifications</a>
+            <a href="coding-profiles.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Coding Profiles</a>
+            <a href="achievements.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Achievements</a>
+            <a href="contact.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Contact</a>
+          </nav>
+          
+          <!-- Theme Toggle and Mobile Menu Burger -->
+          <div class="flex items-center space-x-3">
+            <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none focus:ring-2 focus:ring-electric-400 transition-all duration-300" aria-label="Toggle Theme">
+              <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+            </button>
+            <button id="menu-burger" class="md:hidden p-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none text-slate-700 dark:text-slate-300 transition-colors" aria-label="Toggle Mobile Menu">
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-menu" class="hidden md:hidden flex-col px-4 pt-2 pb-4 space-y-1 bg-white/95 dark:bg-navy-950/95 border-b border-slate-200 dark:border-navy-900 shadow-lg">
+        <a href="index.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Home</a>
+        <a href="about.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">About</a>
+        <a href="skills.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Skills</a>
+        <a href="projects.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Projects</a>
+        <a href="certifications.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Certifications</a>
+        <a href="coding-profiles.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Coding Profiles</a>
+        <a href="achievements.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Achievements</a>
+        <a href="contact.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Contact</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Title -->
+        <div class="text-center mb-12 md:mb-16 reveal">
+          <h1 class="text-3xl md:text-5xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Professional <span class="text-electric-600 dark:text-electric-400">Credentials</span>
+          </h1>
+          <div class="w-16 h-1 bg-electric-600 dark:bg-electric-400 mx-auto mt-4 rounded"></div>
+          <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+            Verified badges and credentials earned through rigorous testing, academies, and universities. Click on any certificate photo below to open an interactive zoom view.
+          </p>
+        </div>
+
+        <!-- Credentials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          
+          <!-- Certification 1: Cisco C Essentials 2 -->
+          <div id="cert-card-c-ess-2" 
+               class="cert-card cursor-pointer bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group reveal"
+               data-cert-title="C Essentials 2"
+               data-cert-issuer="Cisco Networking Academy"
+               data-cert-date="28 Jun 2026"
+               data-cert-id="208e9375-99f6-49bb-9ca7-91ca0b67bb61"
+               data-cert-desc="Advanced C++ system capabilities. Specialized in object-oriented programming (OOP), standard template library (STL) containers, exception handling systems, template declarations, and memory management structures."
+               data-cert-image="/src/assets/images/c_essentials_2_cert_1783577768764.jpg"
+               data-cert-badge="/src/assets/images/c_essentials_2_badge_1783578320224.jpg"
+               data-cert-verify="https://www.netacad.com">
+            
+            <div>
+              <!-- Certificate Landscape Photo Preview with Badge Overlay -->
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 border border-slate-150 dark:border-navy-800 bg-slate-50 dark:bg-navy-950/40 flex items-center justify-center group-hover:border-electric-500/30 transition-colors">
+                <img src="/src/assets/images/c_essentials_2_cert_1783577768764.jpg" 
+                     alt="C Essentials 2 Certificate Preview" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     referrerPolicy="no-referrer" />
+                
+                <!-- Circular floating badge overlay -->
+                <div class="absolute bottom-2 right-2 w-12 h-12 rounded-full border border-slate-200/50 dark:border-navy-700/50 bg-white dark:bg-navy-900 p-0.5 shadow-md transition-transform group-hover:scale-110 duration-300 flex items-center justify-center overflow-hidden z-10">
+                  <img src="/src/assets/images/c_essentials_2_badge_1783578320224.jpg" 
+                       alt="C Essentials 2 Badge" 
+                       class="w-full h-full object-contain rounded-full"
+                       referrerPolicy="no-referrer" />
+                </div>
+
+                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 text-xs font-bold text-slate-800 dark:text-white rounded-lg shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass-plus text-electric-600 dark:text-electric-400"></i> View Photo
+                  </span>
+                </div>
+              </div>
+              
+              <h3 class="text-lg font-heading font-bold text-slate-800 dark:text-white group-hover:text-electric-500 transition-colors leading-snug">
+                C Essentials 2
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Cisco Networking Academy
+              </p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar text-[10px]"></i> Completed: 28 Jun 2026
+              </p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-navy-850/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[130px]" title="ID: 208e9375-99f6-49bb-9ca7-91ca0b67bb61">
+                ID: 208e9375...
+              </span>
+              <span class="text-xs font-bold text-electric-600 dark:text-electric-400 flex items-center gap-1">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Certificate
+              </span>
+            </div>
+          </div>
+
+          <!-- Certification 2: Cisco C Essentials 1 -->
+          <div id="cert-card-c-ess-1" 
+               class="cert-card cursor-pointer bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group reveal"
+               data-cert-title="C Essentials 1"
+               data-cert-issuer="Cisco Networking Academy"
+               data-cert-date="18 Jan 2026"
+               data-cert-id="Issued via Aditya University"
+               data-cert-desc="Foundational C++ development competencies. Covers basic computer science theory, compilation processes, variables, logical control flow, iteration systems, functions, and structured arrays."
+               data-cert-image="/src/assets/images/c_essentials_1_cert_1783577783925.jpg"
+               data-cert-badge="/src/assets/images/c_essentials_1_badge_1783578298368.jpg"
+               data-cert-verify="https://www.netacad.com">
+            
+            <div>
+              <!-- Certificate Landscape Photo Preview with Badge Overlay -->
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 border border-slate-150 dark:border-navy-800 bg-slate-50 dark:bg-navy-950/40 flex items-center justify-center group-hover:border-electric-500/30 transition-colors">
+                <img src="/src/assets/images/c_essentials_1_cert_1783577783925.jpg" 
+                     alt="C Essentials 1 Certificate Preview" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     referrerPolicy="no-referrer" />
+                
+                <!-- Circular floating badge overlay -->
+                <div class="absolute bottom-2 right-2 w-12 h-12 rounded-full border border-slate-200/50 dark:border-navy-700/50 bg-white dark:bg-navy-900 p-0.5 shadow-md transition-transform group-hover:scale-110 duration-300 flex items-center justify-center overflow-hidden z-10">
+                  <img src="/src/assets/images/c_essentials_1_badge_1783578298368.jpg" 
+                       alt="C Essentials 1 Badge" 
+                       class="w-full h-full object-contain rounded-full"
+                       referrerPolicy="no-referrer" />
+                </div>
+
+                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 text-xs font-bold text-slate-800 dark:text-white rounded-lg shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass-plus text-electric-600 dark:text-electric-400"></i> View Photo
+                  </span>
+                </div>
+              </div>
+              
+              <h3 class="text-lg font-heading font-bold text-slate-800 dark:text-white group-hover:text-electric-500 transition-colors leading-snug">
+                C Essentials 1
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Cisco Networking Academy
+              </p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar text-[10px]"></i> Completed: 18 Jan 2026
+              </p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-navy-850/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[130px]" title="Issued via Aditya University">
+                Aditya University
+              </span>
+              <span class="text-xs font-bold text-electric-600 dark:text-electric-400 flex items-center gap-1">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Certificate
+              </span>
+            </div>
+          </div>
+
+          <!-- Certification 3: Cisco Python Essentials 1 -->
+          <div id="cert-card-python-ess" 
+               class="cert-card cursor-pointer bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group reveal"
+               data-cert-title="Python Essentials 1"
+               data-cert-issuer="Cisco NetAcad / Python Institute"
+               data-cert-date="13 Jun 2026"
+               data-cert-id="eaf65a06-49cc-4476-a3f5-aa42cbab58fe"
+               data-cert-desc="Python programming fundamentals and engineering patterns. Covers data structures (lists, tuples, dicts), data processing libraries, modules, packages, exception handling, and core algorithmic procedures."
+               data-cert-image="/src/assets/images/python_essentials_cert_1783577798748.jpg"
+               data-cert-badge="/src/assets/images/python_essentials_badge_1783578345390.jpg"
+               data-cert-verify="https://www.netacad.com">
+            
+            <div>
+              <!-- Certificate Landscape Photo Preview with Badge Overlay -->
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 border border-slate-150 dark:border-navy-800 bg-slate-50 dark:bg-navy-950/40 flex items-center justify-center group-hover:border-electric-500/30 transition-colors">
+                <img src="/src/assets/images/python_essentials_cert_1783577798748.jpg" 
+                     alt="Python Essentials 1 Certificate Preview" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     referrerPolicy="no-referrer" />
+                
+                <!-- Circular floating badge overlay -->
+                <div class="absolute bottom-2 right-2 w-12 h-12 rounded-full border border-slate-200/50 dark:border-navy-700/50 bg-white dark:bg-navy-900 p-0.5 shadow-md transition-transform group-hover:scale-110 duration-300 flex items-center justify-center overflow-hidden z-10">
+                  <img src="/src/assets/images/python_essentials_badge_1783578345390.jpg" 
+                       alt="Python Essentials 1 Badge" 
+                       class="w-full h-full object-contain rounded-full"
+                       referrerPolicy="no-referrer" />
+                </div>
+
+                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 text-xs font-bold text-slate-800 dark:text-white rounded-lg shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass-plus text-electric-600 dark:text-electric-400"></i> View Photo
+                  </span>
+                </div>
+              </div>
+              
+              <h3 class="text-lg font-heading font-bold text-slate-800 dark:text-white group-hover:text-electric-500 transition-colors leading-snug">
+                Python Essentials 1
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Cisco NetAcad / Python Institute
+              </p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar text-[10px]"></i> Completed: 13 Jun 2026
+              </p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-navy-850/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[130px]" title="ID: eaf65a06-49cc-4476-a3f5-aa42cbab58fe">
+                ID: eaf65a06...
+              </span>
+              <span class="text-xs font-bold text-electric-600 dark:text-electric-400 flex items-center gap-1">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Certificate
+              </span>
+            </div>
+          </div>
+
+          <!-- Certification 4: MS Excel 2019 Associate -->
+          <div id="cert-card-excel-2019" 
+               class="cert-card cursor-pointer bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group reveal"
+               data-cert-title="Office Specialist: Excel 2019"
+               data-cert-issuer="Microsoft (Certiport)"
+               data-cert-date="29 Nov 2025"
+               data-cert-id="FuRW-XM8H"
+               data-cert-desc="Advanced business intelligence, modeling, and analytical spreadsheets. Demonstrates expert proficiency in data structure management, pivot tables, complex functions (logical operators, multi-criteria nested formulas), dynamic charting, and metric auditing."
+               data-cert-image="/src/assets/images/excel_2019_cert_1783577811476.jpg"
+               data-cert-badge="/src/assets/images/excel_2019_badge_1783578383568.jpg"
+               data-cert-verify="https://verify.certiport.com">
+            
+            <div>
+              <!-- Certificate Landscape Photo Preview with Badge Overlay -->
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 border border-slate-150 dark:border-navy-800 bg-slate-50 dark:bg-navy-950/40 flex items-center justify-center group-hover:border-electric-500/30 transition-colors">
+                <img src="/src/assets/images/excel_2019_cert_1783577811476.jpg" 
+                     alt="Excel 2019 Certificate Preview" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     referrerPolicy="no-referrer" />
+                
+                <!-- Circular floating badge overlay -->
+                <div class="absolute bottom-2 right-2 w-12 h-12 rounded-full border border-slate-200/50 dark:border-navy-700/50 bg-white dark:bg-navy-900 p-0.5 shadow-md transition-transform group-hover:scale-110 duration-300 flex items-center justify-center overflow-hidden z-10">
+                  <img src="/src/assets/images/excel_2019_badge_1783578383568.jpg" 
+                       alt="Excel 2019 Badge" 
+                       class="w-full h-full object-contain rounded-full"
+                       referrerPolicy="no-referrer" />
+                </div>
+
+                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 text-xs font-bold text-slate-800 dark:text-white rounded-lg shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass-plus text-emerald-600 dark:text-emerald-400"></i> View Photo
+                  </span>
+                </div>
+              </div>
+              
+              <h3 class="text-lg font-heading font-bold text-slate-800 dark:text-white group-hover:text-electric-500 transition-colors leading-snug">
+                Office Specialist: Excel 2019
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Microsoft (Certiport)
+              </p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar text-[10px]"></i> Achieved: 29 Nov 2025
+              </p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-navy-850/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[130px]" title="Verify ID: FuRW-XM8H">
+                ID: FuRW-XM8H
+              </span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Certificate
+              </span>
+            </div>
+          </div>
+
+          <!-- Certification 5: Microsoft Certified: Power Platform Fundamentals -->
+          <div id="cert-card-power-plat" 
+               class="cert-card cursor-pointer bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group reveal"
+               data-cert-title="Power Platform Fundamentals"
+               data-cert-issuer="Microsoft (Certiport)"
+               data-cert-date="29 Jan 2026"
+               data-cert-id="c7Dq-uSSJ"
+               data-cert-desc="Enterprise-grade cloud business applications and automated workflows (PL-900 framework). Validated skills in Power BI visual dashboards, custom Power Apps UI builds, Power Automate cloud flow pipelines, and Dataverse relational storage."
+               data-cert-image="/src/assets/images/power_platform_cert_1783577825984.jpg"
+               data-cert-badge="/src/assets/images/power_platform_badge_1783578363386.jpg"
+               data-cert-verify="https://verify.certiport.com">
+            
+            <div>
+              <!-- Certificate Landscape Photo Preview with Badge Overlay -->
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 border border-slate-150 dark:border-navy-800 bg-slate-50 dark:bg-navy-950/40 flex items-center justify-center group-hover:border-electric-500/30 transition-colors">
+                <img src="/src/assets/images/power_platform_cert_1783577825984.jpg" 
+                     alt="Power Platform Certificate Preview" 
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                     referrerPolicy="no-referrer" />
+                
+                <!-- Circular floating badge overlay -->
+                <div class="absolute bottom-2 right-2 w-12 h-12 rounded-full border border-slate-200/50 dark:border-navy-700/50 bg-white dark:bg-navy-900 p-0.5 shadow-md transition-transform group-hover:scale-110 duration-300 flex items-center justify-center overflow-hidden z-10">
+                  <img src="/src/assets/images/power_platform_badge_1783578363386.jpg" 
+                       alt="Power Platform Badge" 
+                       class="w-full h-full object-contain rounded-full"
+                       referrerPolicy="no-referrer" />
+                </div>
+
+                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 text-xs font-bold text-slate-800 dark:text-white rounded-lg shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass-plus text-electric-600 dark:text-electric-400"></i> View Photo
+                  </span>
+                </div>
+              </div>
+              
+              <h3 class="text-lg font-heading font-bold text-slate-800 dark:text-white group-hover:text-electric-500 transition-colors leading-snug">
+                Power Platform Fundamentals
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Microsoft (Certiport)
+              </p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar text-[10px]"></i> Issued: 29 Jan 2026
+              </p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-navy-850/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate max-w-[130px]" title="Verify ID: c7Dq-uSSJ">
+                ID: c7Dq-uSSJ
+              </span>
+              <span class="text-xs font-bold text-electric-600 dark:text-electric-400 flex items-center gap-1">
+                <i class="fa-solid fa-image text-[10px]"></i> Show Certificate
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Lightbox Interactive Overlay Modal (HTML ID Attribute Guidelines applied) -->
+        <div id="cert-lightbox" class="fixed inset-0 z-[100] bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+          
+          <div id="lightbox-panel" class="relative bg-white dark:bg-navy-900 rounded-2xl md:rounded-3xl overflow-hidden max-w-5xl w-full max-h-[92vh] md:max-h-[85vh] shadow-2xl flex flex-col md:flex-row transform scale-95 transition-all duration-300 border border-slate-100 dark:border-navy-800">
+            
+            <!-- Column 1: Image Viewport with interactive magnification -->
+            <div class="md:w-3/5 lg:w-2/3 bg-slate-100/70 dark:bg-navy-950/40 relative flex items-center justify-center p-4 border-b md:border-b-0 md:border-r border-slate-150 dark:border-navy-850/80 min-h-[220px] sm:min-h-[300px] md:min-h-[450px]">
+              
+              <!-- Zoom instruction overlay -->
+              <div class="absolute top-3 left-3 z-10 px-2 py-1 bg-slate-900/70 text-[10px] font-medium text-white/90 rounded backdrop-blur flex items-center gap-1 pointer-events-none">
+                <i class="fa-solid fa-expand"></i> Hover/Click to zoom photo
+              </div>
+
+              <!-- Main Certificate Image Container -->
+              <div id="lightbox-img-container" class="relative overflow-hidden max-h-[42vh] md:max-h-[72vh] flex items-center justify-center rounded-lg shadow-sm">
+                <img id="lightbox-image" 
+                     src="" 
+                     alt="High Resolution Certificate View" 
+                     class="max-w-full max-h-[40vh] md:max-h-[70vh] object-contain cursor-zoom-in transition-transform duration-300 hover:scale-125 origin-center" 
+                     referrerPolicy="no-referrer" />
+              </div>
+
+            </div>
+
+            <!-- Column 2: Certificate Credentials Info Panel -->
+            <div class="md:w-2/5 lg:w-1/3 p-5 sm:p-6 md:p-8 flex flex-col justify-between overflow-y-auto">
+              
+              <div>
+                <!-- Header: Badge & Close Button for small screens -->
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span id="lightbox-issuer" class="text-[10px] font-mono font-bold uppercase tracking-widest text-electric-600 dark:text-electric-400 bg-electric-50 dark:bg-electric-950/50 px-2.5 py-1 rounded-md border border-electric-500/10">
+                    Issuer Name
+                  </span>
+                  <button id="lightbox-mobile-close" class="md:hidden text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full hover:bg-slate-100 dark:hover:bg-navy-800" aria-label="Close dialog">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                  </button>
+                </div>
+
+                <!-- Certification Name -->
+                <h2 id="lightbox-title" class="text-xl sm:text-2xl font-bold font-heading text-slate-900 dark:text-white leading-tight">
+                  Certification Title
+                </h2>
+
+                <!-- Interactive Badge Display -->
+                <div class="flex items-center gap-3 mt-4 bg-slate-50 dark:bg-navy-950 p-2.5 rounded-xl border border-slate-150 dark:border-navy-850/60">
+                  <div class="w-12 h-12 rounded-full flex-shrink-0 bg-white dark:bg-navy-900 p-0.5 border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden flex items-center justify-center">
+                    <img id="lightbox-badge" src="" alt="Badge Preview" class="w-full h-full object-contain rounded-full" referrerPolicy="no-referrer" />
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">Verification Badge</span>
+                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Official Digital Credential</span>
+                  </div>
+                </div>
+
+                <!-- Key Metrics list -->
+                <div class="mt-4 space-y-2 border-y border-slate-100 dark:border-navy-850 py-3 text-xs">
+                  <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-calendar-day w-4 text-electric-500"></i>
+                    <span><strong>Completion Date:</strong> <span id="lightbox-date">Date</span></span>
+                  </div>
+                  <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-shield-halved w-4 text-electric-500"></i>
+                    <span><strong>Credential Serial:</strong> <span id="lightbox-id" class="font-mono bg-slate-50 dark:bg-navy-950 px-1.5 py-0.5 rounded border border-slate-150 dark:border-navy-850">Serial</span></span>
+                  </div>
+                </div>
+
+                <!-- Credential Description / Competencies -->
+                <div class="mt-4">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+                    Skills & Competencies
+                  </h4>
+                  <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Description of credential curriculum and skills.
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA / Verification buttons -->
+              <div class="mt-6 md:mt-8 space-y-2.5">
+                <a id="lightbox-verify-btn" 
+                   href="#" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="w-full py-2.5 px-4 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:bg-electric-600 dark:hover:bg-electric-500 hover:text-white dark:hover:text-white font-semibold text-sm rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Verify Credential
+                </a>
+                
+                <button id="lightbox-close-btn" class="w-full py-2.5 px-4 bg-slate-100 text-slate-700 dark:bg-navy-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-750 font-semibold text-sm rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-xmark text-xs"></i> Close Window
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Absolute desktop upper-right close button -->
+            <button id="lightbox-desktop-close" class="hidden md:flex absolute top-4 right-4 z-20 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-full hover:bg-slate-150/50 dark:hover:bg-navy-800/80 transition-all duration-200" aria-label="Close dialog">
+              <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Unified Footer with Copyright and Quick Links -->
+    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-900 py-8 transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center md:text-left">
+              &copy; 2026 Rangineedi Ratna Kishore. All rights reserved.
+            </p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 text-center md:text-left mt-1">
+              B.Tech Computer Science and Engineering (Data Science) student
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+            <a href="index.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Home</a>
+            <a href="about.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">About</a>
+            <a href="skills.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Skills</a>
+            <a href="projects.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Projects</a>
+            <a href="certifications.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Certifications</a>
+            <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
+            <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
+            <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared JS Engine -->
+    <script src="script.js" defer></script>
+  </body>
+</html>

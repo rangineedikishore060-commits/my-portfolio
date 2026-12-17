@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Projects | Rangineedi Ratna Kishore</title>
+    
+    <!-- Font Awesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: '#cbd5e1',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                700: '#334155',
+                800: '#1e293b',
+                900: '#0f172a',
+                950: '#020617'
+              },
+              electricBlue: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+                950: '#172554'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+    
+    <!-- Sticky Glassmorphic Header -->
+    <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          
+          <!-- Monogram Logo -->
+          <div class="flex-shrink-0">
+            <a href="index.html" class="flex items-center space-x-2 group">
+              <span class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-100 flex items-center justify-center text-white dark:text-slate-900 font-bold text-lg shadow-sm group-hover:shadow-md transition-all duration-300 transform group-hover:scale-105">
+                RRK
+              </span>
+              <span class="font-heading font-bold text-lg tracking-tight hidden sm:block text-slate-900 dark:text-white group-hover:text-electric-600 dark:group-hover:text-electric-400 transition-colors">
+                Ratna Kishore
+              </span>
+            </a>
+          </div>
+          
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-1 lg:space-x-2 text-sm font-medium">
+            <a href="index.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Home</a>
+            <a href="about.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">About</a>
+            <a href="skills.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Skills</a>
+            <a href="projects.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Projects</a>
+            <a href="certifications.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Certifications</a>
+            <a href="coding-profiles.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Coding Profiles</a>
+            <a href="achievements.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Achievements</a>
+            <a href="contact.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Contact</a>
+          </nav>
+          
+          <!-- Theme Toggle and Mobile Menu Burger -->
+          <div class="flex items-center space-x-3">
+            <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none focus:ring-2 focus:ring-electric-400 transition-all duration-300" aria-label="Toggle Theme">
+              <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+            </button>
+            <button id="menu-burger" class="md:hidden p-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none text-slate-700 dark:text-slate-300 transition-colors" aria-label="Toggle Mobile Menu">
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-menu" class="hidden md:hidden flex-col px-4 pt-2 pb-4 space-y-1 bg-white/95 dark:bg-navy-950/95 border-b border-slate-200 dark:border-navy-900 shadow-lg">
+        <a href="index.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Home</a>
+        <a href="about.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">About</a>
+        <a href="skills.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Skills</a>
+        <a href="projects.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Projects</a>
+        <a href="certifications.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Certifications</a>
+        <a href="coding-profiles.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Coding Profiles</a>
+        <a href="achievements.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Achievements</a>
+        <a href="contact.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Contact</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Title -->
+        <div class="text-center mb-12 md:mb-16 reveal">
+          <h1 class="text-3xl md:text-5xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Project <span class="text-electric-600 dark:text-electric-400">Showcase</span>
+          </h1>
+          <div class="w-16 h-1 bg-electric-600 dark:bg-electric-400 mx-auto mt-4 rounded"></div>
+          <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+            Practical implementations and business intelligence tools focusing on data insight and analytics.
+          </p>
+        </div>
+
+        <div id="projects-grid" class="max-w-4xl mx-auto space-y-12">
+          
+          <!-- Project 1: Sales Data Analysis Dashboard Card -->
+          <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-slate-200 dark:hover:border-navy-750 transition-all duration-300 hover-lift reveal">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              
+              <!-- Left side: Interactive mockup SVG placeholder of the Pivot Dashboard -->
+              <div class="lg:col-span-5 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-navy-950 dark:to-navy-900 p-6 flex flex-col justify-center items-center border-b lg:border-b-0 lg:border-r border-slate-150 dark:border-navy-800 relative group">
+                
+                <!-- Comment for user replacement of real screenshot png -->
+                <!-- BADGE IMAGE PLACEHOLDER / PROJECTS PREVIEW: sales-dashboard-preview.png -->
+                
+                <!-- High-fidelity custom dashboard illustration with pure SVG/Tailwind -->
+                <div class="w-full max-w-[280px] bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-200 dark:border-slate-800 p-4 transition-all duration-500 group-hover:scale-105">
+                  <!-- Mock Browser Header -->
+                  <div class="flex items-center space-x-1.5 pb-3 border-b border-slate-100 dark:border-slate-800 mb-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400 block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 block"></span>
+                    <span class="text-[9px] font-mono text-slate-400 pl-1">Sales_Analytics.xlsx</span>
+                  </div>
+                  
+                  <!-- Mock KPI Blocks -->
+                  <div class="grid grid-cols-3 gap-1.5 mb-3">
+                    <div class="bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/10 rounded-lg p-1.5 text-center">
+                      <span class="text-[7px] block text-emerald-600 dark:text-emerald-400 font-semibold uppercase">Revenue</span>
+                      <strong class="text-[10px] text-slate-800 dark:text-slate-100">$2.4M</strong>
+                    </div>
+                    <div class="bg-electric-500/10 dark:bg-electric-500/15 border border-electric-500/10 rounded-lg p-1.5 text-center">
+                      <span class="text-[7px] block text-electric-600 dark:text-electric-300 font-semibold uppercase">Margin</span>
+                      <strong class="text-[10px] text-slate-800 dark:text-slate-100">42.6%</strong>
+                    </div>
+                    <div class="bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/10 rounded-lg p-1.5 text-center">
+                      <span class="text-[7px] block text-purple-600 dark:text-purple-400 font-semibold uppercase">Growth</span>
+                      <strong class="text-[10px] text-slate-800 dark:text-slate-100">+12.4%</strong>
+                    </div>
+                  </div>
+                  
+                  <!-- Mock Bar Chart -->
+                  <div class="space-y-1.5 mb-3 bg-slate-50 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
+                    <span class="text-[7px] font-semibold text-slate-500 block uppercase mb-1">Region Sales (Pivot)</span>
+                    <div class="space-y-1">
+                      <div class="flex items-center text-[7px] text-slate-500">
+                        <span class="w-8 truncate font-medium">North:</span>
+                        <div class="flex-grow h-2 bg-slate-200 dark:bg-slate-800 rounded overflow-hidden">
+                          <div class="h-full bg-electric-500 rounded" style="width: 85%"></div>
+                        </div>
+                      </div>
+                      <div class="flex items-center text-[7px] text-slate-500">
+                        <span class="w-8 truncate font-medium">South:</span>
+                        <div class="flex-grow h-2 bg-slate-200 dark:bg-slate-800 rounded overflow-hidden">
+                          <div class="h-full bg-teal-500 rounded" style="width: 65%"></div>
+                        </div>
+                      </div>
+                      <div class="flex items-center text-[7px] text-slate-500">
+                        <span class="w-8 truncate font-medium">West:</span>
+                        <div class="flex-grow h-2 bg-slate-200 dark:bg-slate-800 rounded overflow-hidden">
+                          <div class="h-full bg-purple-500 rounded" style="width: 45%"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Pivot Chart line indicators -->
+                  <div class="flex justify-between items-center bg-slate-100 dark:bg-slate-800 rounded p-1.5 text-[8px] font-mono text-slate-600 dark:text-slate-400">
+                    <span><i class="fa-solid fa-filter text-[7px] text-electric-500"></i> Category Filters</span>
+                    <span class="text-emerald-500 font-bold">Active</span>
+                  </div>
+                </div>
+                
+                <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 text-center mt-3 block">
+                  Interactive Pivot Mockup
+                </span>
+                
+              </div>
+              
+              <!-- Right side: Description and Download Button -->
+              <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-md text-xs font-semibold uppercase flex items-center gap-1">
+                      <i class="fa-regular fa-file-excel"></i> MS Excel
+                    </span>
+                    <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/15 text-amber-700 dark:text-amber-500 rounded-md text-xs font-semibold uppercase flex items-center gap-1">
+                      <i class="fa-solid fa-chart-pie"></i> Power BI
+                    </span>
+                    <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/15 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-semibold uppercase">
+                      Data Science
+                    </span>
+                  </div>
+                  
+                  <h3 class="text-2xl font-heading font-bold text-slate-800 dark:text-white mb-3">
+                    Sales Data Analysis Dashboard
+                  </h3>
+                  
+                  <p class="text-slate-600 dark:text-slate-350 leading-relaxed text-sm sm:text-base mb-6">
+                    Designed and built comprehensive interactive pivot tables and pivot charts to dissect multi-dimensional sales data. Identified underlying retail trends, isolated core seasonal spikes, and structured dynamic visualization KPIs across product categories, timespans, and geographies.
+                  </p>
+                </div>
+                
+                <!-- Buttons Block -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100 dark:border-navy-850/80">
+                  <a id="pivot-project-download" href="pivot-tables-project.xlsx" class="flex-grow sm:flex-initial px-5 py-3 bg-gradient-to-r from-emerald-600 to-green-500 text-white text-sm font-semibold rounded-lg shadow-sm hover:scale-[1.02] active:scale-[0.98] hover:shadow-emerald-500/10 transition-all flex items-center justify-center gap-2" download>
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span>Download Excel Project</span>
+                  </a>
+                  <a href="contact.html" class="flex-grow sm:flex-initial px-5 py-3 bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-250 dark:border-navy-700 text-sm font-semibold rounded-lg hover:bg-slate-200 dark:hover:bg-navy-700/80 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Inquire About Project</span>
+                  </a>
+                </div>
+                
+              </div>
+              
+            </div>
+          </div>
+          
+          <!-- Feature Note for Recruiter -->
+          <div class="bg-gradient-to-r from-electric-500/5 to-teal-500/5 border border-electric-500/10 rounded-2xl p-6 text-center reveal">
+            <h4 class="font-heading font-semibold text-slate-800 dark:text-slate-200 text-base mb-2">
+              <i class="fa-solid fa-lightbulb text-electric-500 mr-2 animate-pulse"></i>
+              Data Science Pipeline Roadmap
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+              I am actively expanding this showcase page with predictive analytics modules built in Python (Pandas, Scikit-learn) and interactive BigData integrations utilizing SQL relational queries.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Unified Footer with Copyright and Quick Links -->
+    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-900 py-8 transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center md:text-left">
+              &copy; 2026 Rangineedi Ratna Kishore. All rights reserved.
+            </p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 text-center md:text-left mt-1">
+              B.Tech Computer Science and Engineering (Data Science) student
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+            <a href="index.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Home</a>
+            <a href="about.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">About</a>
+            <a href="skills.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Skills</a>
+            <a href="projects.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Projects</a>
+            <a href="certifications.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Certifications</a>
+            <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
+            <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
+            <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared JS Engine -->
+    <script src="script.js" defer></script>
+  </body>
+</html>

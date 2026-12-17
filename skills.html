@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Skills | Rangineedi Ratna Kishore</title>
+    
+    <!-- Font Awesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: '#cbd5e1',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                700: '#334155',
+                800: '#1e293b',
+                900: '#0f172a',
+                950: '#020617'
+              },
+              electricBlue: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+                950: '#172554'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+    
+    <!-- Sticky Glassmorphic Header -->
+    <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          
+          <!-- Monogram Logo -->
+          <div class="flex-shrink-0">
+            <a href="index.html" class="flex items-center space-x-2 group">
+              <span class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-100 flex items-center justify-center text-white dark:text-slate-900 font-bold text-lg shadow-sm group-hover:shadow-md transition-all duration-300 transform group-hover:scale-105">
+                RRK
+              </span>
+              <span class="font-heading font-bold text-lg tracking-tight hidden sm:block text-slate-900 dark:text-white group-hover:text-electric-600 dark:group-hover:text-electric-400 transition-colors">
+                Ratna Kishore
+              </span>
+            </a>
+          </div>
+          
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-1 lg:space-x-2 text-sm font-medium">
+            <a href="index.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Home</a>
+            <a href="about.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">About</a>
+            <a href="skills.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Skills</a>
+            <a href="projects.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Projects</a>
+            <a href="certifications.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Certifications</a>
+            <a href="coding-profiles.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Coding Profiles</a>
+            <a href="achievements.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Achievements</a>
+            <a href="contact.html" class="nav-link px-3 py-2 rounded-md hover:text-electric-500 transition-colors text-slate-600 dark:text-slate-300">Contact</a>
+          </nav>
+          
+          <!-- Theme Toggle and Mobile Menu Burger -->
+          <div class="flex items-center space-x-3">
+            <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none focus:ring-2 focus:ring-electric-400 transition-all duration-300" aria-label="Toggle Theme">
+              <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+            </button>
+            <button id="menu-burger" class="md:hidden p-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-navy-900/60 focus:outline-none text-slate-700 dark:text-slate-300 transition-colors" aria-label="Toggle Mobile Menu">
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-menu" class="hidden md:hidden flex-col px-4 pt-2 pb-4 space-y-1 bg-white/95 dark:bg-navy-950/95 border-b border-slate-200 dark:border-navy-900 shadow-lg">
+        <a href="index.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Home</a>
+        <a href="about.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">About</a>
+        <a href="skills.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Skills</a>
+        <a href="projects.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Projects</a>
+        <a href="certifications.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Certifications</a>
+        <a href="coding-profiles.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Coding Profiles</a>
+        <a href="achievements.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Achievements</a>
+        <a href="contact.html" class="nav-link block px-3 py-2.5 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-navy-900">Contact</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Title -->
+        <div class="text-center mb-12 md:mb-16 reveal">
+          <h1 class="text-3xl md:text-5xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-white">
+            My <span class="text-electric-600 dark:text-electric-400">Skills</span>
+          </h1>
+          <div class="w-16 h-1 bg-electric-600 dark:bg-electric-400 mx-auto mt-4 rounded"></div>
+          <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+            My core competency stack categorized by programming systems and data science analytics tools.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          
+          <!-- Category 1: Programming Skills -->
+          <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm reveal-left space-y-6">
+            <h2 class="text-2xl font-heading font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-navy-800/80">
+              <i class="fa-solid fa-laptop-code text-electric-500 text-xl"></i>
+              <span>Programming Languages</span>
+            </h2>
+
+            <div class="space-y-6 pt-2">
+              
+              <!-- Python -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-python text-xl text-blue-500"></i>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Python</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Intermediate</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <!-- Use high-fidelity animated effect -->
+                  <div class="h-full bg-electric-600 rounded-full transition-all duration-1000 ease-out" style="width: 75%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  Extensively used for algorithm design, data structures, scripting, and analytic modules.
+                </p>
+              </div>
+
+              <!-- C -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded bg-slate-150 dark:bg-navy-800 flex items-center justify-center font-mono font-bold text-xs text-slate-700 dark:text-slate-300">C</span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">C Programming</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Proficient</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-electric-500 rounded-full transition-all duration-1000 ease-out" style="width: 80%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  Strong foundational base in pointers, data allocation, and optimized procedural coding.
+                </p>
+              </div>
+
+              <!-- SQL -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-database text-xl text-amber-500"></i>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">SQL (Basic)</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Basic</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-400 dark:bg-slate-500 rounded-full transition-all duration-1000 ease-out" style="width: 45%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  Understanding of relational tables, select operators, joins, and database structure queries.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Category 2: Tools & Technologies -->
+          <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm reveal-right space-y-6">
+            <h2 class="text-2xl font-heading font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-navy-800/80">
+              <i class="fa-solid fa-chart-line text-electric-500 text-xl"></i>
+              <span>Tools & Data Technologies</span>
+            </h2>
+
+            <div class="space-y-6 pt-2">
+              
+              <!-- MS Excel -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-regular fa-file-excel text-xl text-emerald-600"></i>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Microsoft Excel</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Advanced</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-electric-600 rounded-full transition-all duration-1000 ease-out" style="width: 85%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  Pivot tables, complex formula auditing, multi-criteria lookup (VLOOKUP, XLOOKUP), and visual charts.
+                </p>
+              </div>
+
+              <!-- Power BI -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-chart-pie text-xl text-amber-500"></i>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Power BI</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Intermediate</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-electric-500 rounded-full transition-all duration-1000 ease-out" style="width: 70%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  Building interactive report models, charts, DAX metric styling, and workspace sharing datasets.
+                </p>
+              </div>
+
+              <!-- VS Code & Jupyter Notebooks -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-terminal text-xl text-sky-500"></i>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">IDE Environments</span>
+                  </div>
+                  <span class="text-sm font-mono font-medium text-electric-500 dark:text-electric-400">Proficient</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-400 dark:bg-slate-500 rounded-full transition-all duration-1000 ease-out" style="width: 80%"></div>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                  VS Code and Jupyter Notebook configurations. Expert debugging, virtual environments, code structures.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tag Chips Showcase Section -->
+        <div class="mt-12 bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm reveal">
+          <h3 class="text-xl font-heading font-semibold text-slate-800 dark:text-slate-100 mb-6 text-center">
+            Interactive Competency Grid
+          </h3>
+          <div class="flex flex-wrap justify-center gap-3">
+            <span class="skill-tag px-4 py-2 bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-brands fa-python"></i> Python Programming
+            </span>
+            <span class="skill-tag px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-code"></i> C Language
+            </span>
+            <span class="skill-tag px-4 py-2 bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-database"></i> SQL Querying
+            </span>
+            <span class="skill-tag px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-regular fa-file-excel"></i> Microsoft Excel Data Analysis
+            </span>
+            <span class="skill-tag px-4 py-2 bg-yellow-500/10 border border-yellow-500/20 text-yellow-700 dark:text-yellow-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-chart-pie"></i> Power BI Dashboards
+            </span>
+            <span class="skill-tag px-4 py-2 bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-code-branch"></i> VS Code
+            </span>
+            <span class="skill-tag px-4 py-2 bg-orange-500/10 border border-orange-500/20 text-orange-700 dark:text-orange-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-book-open"></i> Jupyter Notebooks
+            </span>
+            <span class="skill-tag px-4 py-2 bg-teal-500/10 border border-teal-500/20 text-teal-700 dark:text-teal-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-calculator"></i> Analytical Modeling
+            </span>
+            <span class="skill-tag px-4 py-2 bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
+              <i class="fa-solid fa-chart-line"></i> Pivot Table Analytics
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Unified Footer with Copyright and Quick Links -->
+    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-900 py-8 transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center md:text-left">
+              &copy; 2026 Rangineedi Ratna Kishore. All rights reserved.
+            </p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 text-center md:text-left mt-1">
+              B.Tech Computer Science and Engineering (Data Science) student
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+            <a href="index.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Home</a>
+            <a href="about.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">About</a>
+            <a href="skills.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Skills</a>
+            <a href="projects.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Projects</a>
+            <a href="certifications.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Certifications</a>
+            <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
+            <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
+            <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared JS Engine -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
