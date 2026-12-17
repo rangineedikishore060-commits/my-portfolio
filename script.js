@@ -36,7 +36,7 @@ const CODING_STATS = {
  * ==========================================
  */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializePortfolio() {
   // Initialize dark mode theme immediately
   initTheme();
 
@@ -71,47 +71,56 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("cert-lightbox")) {
     setupCertificationsLightbox();
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePortfolio, { once: true });
+} else {
+  initializePortfolio();
+}
 
 /**
  * THEME MANAGEMENT (Dark / Light Mode Toggle)
- * State is stored in sessionStorage to persist when clicking through separate HTML files,
- * falling back to system preferences.
+ * The preference is shared across pages and falls back to the system preference.
  */
 function initTheme() {
   const toggleBtn = document.getElementById("theme-toggle");
   if (!toggleBtn) return;
 
-  // Check saved theme or default to system
-  const savedTheme = sessionStorage.getItem("theme");
-  const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  
-  if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
-    document.documentElement.classList.add("dark");
-    updateThemeIcon(true);
-  } else {
-    document.documentElement.classList.remove("dark");
-    updateThemeIcon(false);
-  }
+  const savedTheme = localStorage.getItem("theme");
+  const startsDark = savedTheme
+    ? savedTheme === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(startsDark);
 
-  // Add click listener
   toggleBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    sessionStorage.setItem("theme", isDark ? "dark" : "light");
-    updateThemeIcon(isDark);
+    const isDark = !document.documentElement.classList.contains("dark");
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
   });
+}
+
+function applyTheme(isDark) {
+  document.documentElement.classList.toggle("dark", isDark);
+  updateThemeIcon(isDark);
 }
 
 function updateThemeIcon(isDark) {
   const icon = document.getElementById("theme-toggle-icon");
   if (!icon) return;
-  
+
   if (isDark) {
     // Show sun icon for switching to light mode
     icon.className = "fa-solid fa-sun text-amber-400 text-lg transition-transform duration-300 hover:rotate-45";
   } else {
     // Show moon icon for switching to dark mode
     icon.className = "fa-solid fa-moon text-slate-700 text-lg transition-transform duration-300 hover:-rotate-12";
+  }
+
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    toggleBtn.setAttribute("aria-pressed", String(isDark));
   }
 }
 
