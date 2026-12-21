@@ -1,0 +1,118 @@
+{
+  "profile": {
+    "name": "Rangineedi Ratna Kishore",
+    "badge": "Computer Science & Data Science Aspirant",
+    "headline": "B.Tech CSE — Data Science Student",
+    "introduction": "Aspiring Data Science enthusiast with a strong foundation in analytical skills. Eager to solve real-world problems and contribute to innovative solutions.",
+    "objective": "Aspiring Data Science enthusiast with a strong foundation in programming and analytical skills. Eager to apply knowledge to solve real-world problems and contribute to innovative solutions at Flipkart while continuously learning and growing.",
+    "location": "Tadepalligudem, AP, India",
+    "email": "rangineedikishore060@gmail.com",
+    "phone": "+91 98664 45895",
+    "photo": "assets/images/profile-photo.jpg"
+  },
+  "projects": [
+    {
+      "id": "workconnect",
+      "title": "WorkConnect",
+      "subtitle": "Multilingual job platform",
+      "description": "A web platform that connects local skilled workers with employers across India, available in English, Telugu and Hindi.",
+      "role": "Full-Stack Developer, Designer and Data Analysis",
+      "category": "Capstone Project",
+      "image": "",
+      "liveUrl": "https://work-connect-9xv3.vercel.app/",
+      "repositoryUrl": "",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sales-dashboard",
+      "title": "Sales Data Analysis Dashboard",
+      "subtitle": "Interactive sales analytics",
+      "description": "Designed and built comprehensive interactive pivot tables and pivot charts to dissect multi-dimensional sales data. Identified underlying retail trends, isolated core seasonal spikes, and structured dynamic visualization KPIs across product categories, timespans, and geographies.",
+      "role": "",
+      "category": "Data Science",
+      "image": "",
+      "liveUrl": "",
+      "repositoryUrl": "",
+      "downloadUrl": "pivot-tables-project.xlsx"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c-essentials-2",
+      "title": "C Essentials 2",
+      "issuer": "Cisco Networking Academy",
+      "date": "28 Jun 2026",
+      "credentialId": "208e9375-99f6-49bb-9ca7-91ca0b67bb61",
+      "description": "Advanced C++ system capabilities. Specialized in object-oriented programming (OOP), standard template library (STL) containers, exception handling systems, template declarations, and memory management structures.",
+      "image": "src/assets/images/cisco-c-essentials-2.png",
+      "badge": "src/assets/images/c_essentials_2_badge_1783578320224.jpg",
+      "verifyUrl": "https://www.netacad.com"
+    },
+    {
+      "id": "c-essentials-1",
+      "title": "C Essentials 1",
+      "issuer": "Cisco Networking Academy",
+      "date": "18 Jan 2026",
+      "credentialId": "Issued via Aditya University",
+      "description": "Foundational C++ development competencies. Covers basic computer science theory, compilation processes, variables, logical control flow, iteration systems, functions, and structured arrays.",
+      "image": "src/assets/images/cisco-c-essentials-1.png",
+      "badge": "src/assets/images/c_essentials_1_badge_1783578298368.jpg",
+      "verifyUrl": "https://www.netacad.com"
+    },
+    {
+      "id": "python-essentials-1",
+      "title": "Python Essentials 1",
+      "issuer": "Cisco NetAcad / Python Institute",
+      "date": "13 Jun 2026",
+      "credentialId": "eaf65a06-49cc-4476-a3f5-aa42cbab58fe",
+      "description": "Python programming fundamentals and engineering patterns. Covers data structures (lists, tuples, dicts), data processing libraries, modules, packages, exception handling, and core algorithmic procedures.",
+      "image": "src/assets/images/cisco-python-essentials-1.png",
+      "badge": "src/assets/images/python_essentials_badge_1783578345390.jpg",
+      "verifyUrl": "https://www.netacad.com"
+    },
+    {
+      "id": "excel-2019",
+      "title": "Office Specialist: Excel 2019",
+      "issuer": "Microsoft (Certiport)",
+      "date": "29 Nov 2025",
+      "credentialId": "FuRW-XM8H",
+      "description": "Advanced business intelligence, modeling, and analytical spreadsheets. Demonstrates expert proficiency in data structure management, pivot tables, complex functions (logical operators, multi-criteria nested formulas), dynamic charting, and metric auditing.",
+      "image": "src/assets/images/microsoft-excel-specialist.png",
+      "badge": "src/assets/images/excel_2019_badge_1783578383568.jpg",
+      "verifyUrl": "https://verify.certiport.com"
+    },
+    {
+      "id": "power-platform",
+      "title": "Power Platform Fundamentals",
+      "issuer": "Microsoft (Certiport)",
+      "date": "29 Jan 2026",
+      "credentialId": "c7Dq-uSSJ",
+      "description": "Enterprise-grade cloud business applications and automated workflows (PL-900 framework). Validated skills in Power BI visual dashboards, custom Power Apps UI builds, Power Automate cloud flow pipelines, and Dataverse relational storage.",
+      "image": "src/assets/images/microsoft-power-platform-fundamentals.png",
+      "badge": "src/assets/images/power_platform_badge_1783578363386.jpg",
+      "verifyUrl": "https://verify.certiport.com"
+    },
+    {
+      "id": "its-python",
+      "title": "Information Technology Specialist: Python",
+      "issuer": "Pearson / Certiport",
+      "date": "24 Sep 2026",
+      "credentialId": "n4K9-DwWe",
+      "description": "Demonstrates Python knowledge and practical programming skills, including core syntax, data types, control flow, functions, and software problem-solving concepts.",
+      "image": "src/assets/images/information-technology-python-specialist.png",
+      "badge": "",
+      "verifyUrl": "https://verify.certiport.com"
+    },
+    {
+      "id": "cambridge-b2",
+      "title": "Cambridge English Empower B2 Level Course",
+      "issuer": "Cambridge University Press & Assessment",
+      "date": "Academic Year 2025-2026",
+      "credentialId": "Not displayed",
+      "description": "Participation and completion of the Cambridge English Empower B2 Level Course, delivered at Aditya University.",
+      "image": "src/assets/images/cambridge-b2-participation.png",
+      "badge": "",
+      "verifyUrl": "https://www.cambridgeenglish.org/"
+    }
+  ]
+}

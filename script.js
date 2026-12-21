@@ -1,3 +1,5 @@
+import { loadAndRenderPortfolio } from "./portfolio-content.js";
+
 /**
  * ==========================================
  * RANGINEEDI RATNA KISHORE - PORTFOLIO SCRIPT
@@ -62,15 +64,16 @@ function initializePortfolio() {
     setupContactForm();
   }
 
-  // Set up projects filtering or downloads if on projects page
-  if (document.getElementById("projects-grid")) {
-    setupProjectsInteraction();
-  }
-
-  // Set up certifications interactive lightbox if on certifications page
-  if (document.getElementById("cert-lightbox")) {
-    setupCertificationsLightbox();
-  }
+  loadAndRenderPortfolio()
+    .then(() => {
+      setupProjectsInteraction();
+      if (document.getElementById("cert-lightbox")) setupCertificationsLightbox();
+      setupScrollReveal();
+    })
+    .catch((error) => {
+      console.error("Portfolio content could not be loaded.", error);
+      showToast("Portfolio content could not be loaded. Please try again later.");
+    });
 }
 
 if (document.readyState === "loading") {
@@ -413,6 +416,12 @@ function setupCertificationsLightbox() {
   // Attach click to cards
   cards.forEach(card => {
     card.addEventListener("click", () => openLightbox(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(card);
+      }
+    });
   });
 
   // Close triggers

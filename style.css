@@ -213,3 +213,286 @@ code, pre, .font-mono {
   color: #3b82f6 !important;
   border-bottom-color: #3b82f6;
 }
+
+.hidden {
+  display: none !important;
+}
+
+.manage-body {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.dark .manage-body {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.editor-shell {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.editor-header {
+  margin-bottom: 2rem;
+}
+
+.editor-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 800;
+}
+
+.editor-header p,
+.panel-description,
+.editor-note {
+  color: #64748b;
+}
+
+.editor-header p {
+  margin: 0.5rem 0 0;
+}
+
+.security-notice {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #fcd34d;
+  border-radius: 0.85rem;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.security-notice h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.security-notice p {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dark .security-notice {
+  border-color: #78350f;
+  background: #451a03;
+  color: #fef3c7;
+}
+
+.editor-status {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.editor-status-error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.editor-status-success {
+  background: #d1fae5;
+  color: #064e3b;
+}
+
+.dark .editor-status-error {
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.dark .editor-status-success {
+  background: #022c22;
+  color: #a7f3d0;
+}
+
+.editor-loading {
+  padding: 2rem 0;
+  color: #64748b;
+}
+
+.editor-sections {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.editor-panel {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.dark .editor-panel {
+  border-color: #1e293b;
+  background: #0f172a;
+}
+
+.panel-title {
+  margin: 0 0 1.2rem;
+  font-size: 1.25rem;
+}
+
+.panel-header,
+.editor-toolbar,
+.commit-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panel-header {
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.panel-header .panel-title {
+  margin: 0;
+}
+
+.editor-toolbar {
+  flex-wrap: wrap;
+}
+
+.editor-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.editor-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.editor-label {
+  gap: 0.45rem;
+  font-size: 0.875rem;
+}
+
+.editor-input {
+  min-width: 0;
+  border-color: #cbd5e1;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #0f172a;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+}
+
+.dark .editor-input {
+  border-color: #334155;
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.editor-input:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+.file-input {
+  padding: 0.5rem;
+}
+
+.editor-select {
+  width: auto;
+  min-width: 11rem;
+}
+
+.editor-button {
+  border: 0;
+  border-radius: 0.65rem;
+  padding: 0.7rem 1rem;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-button:hover {
+  background: #1d4ed8;
+}
+
+.editor-button-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.editor-button-danger:hover {
+  background: #fecaca;
+}
+
+.dark .editor-button-danger {
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.editor-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.panel-description {
+  margin: -0.5rem 0 1rem;
+  line-height: 1.6;
+}
+
+.commit-form {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.token-input {
+  flex: 1 1 15rem;
+}
+
+.editor-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.commit-link {
+  margin-left: 0.25rem;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .editor-shell {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .editor-panel {
+    padding: 1.75rem;
+  }
+
+  .editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

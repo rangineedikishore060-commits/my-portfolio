@@ -1,11 +1,40 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function portfolioStaticAssets() {
+  return {
+    name: 'portfolio-static-assets',
+    apply: 'build' as const,
+    generateBundle() {
+      const files = [
+        ['portfolio-data.json', path.resolve(__dirname, 'portfolio-data.json')],
+        ['assets/images/profile-photo.jpg', path.resolve(__dirname, 'assets/images/profile-photo.jpg')],
+        ...readdirSync(path.resolve(__dirname, 'src/assets/images')).map((file) => [
+          `src/assets/images/${file}`,
+          path.resolve(__dirname, 'src/assets/images', file),
+        ]),
+      ];
+      const uploadDirectory = path.resolve(__dirname, 'assets/uploads');
+      if (existsSync(uploadDirectory)) {
+        files.push(...readdirSync(uploadDirectory).map((file) => [
+          `assets/uploads/${file}`,
+          path.resolve(uploadDirectory, file),
+        ]));
+      }
+
+      for (const [fileName, sourcePath] of files) {
+        this.emitFile({ type: 'asset', fileName, source: readFileSync(sourcePath) });
+      }
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), portfolioStaticAssets()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -22,6 +51,7 @@ export default defineConfig(() => {
           codingProfiles: path.resolve(__dirname, 'coding-profiles.html'),
           achievements: path.resolve(__dirname, 'achievements.html'),
           contact: path.resolve(__dirname, 'contact.html'),
+          manage: path.resolve(__dirname, 'manage.html'),
         },
       },
     },
