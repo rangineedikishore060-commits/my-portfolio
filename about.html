@@ -56,7 +56,7 @@
     <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+  <body data-portfolio-section="about" class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
     
     <!-- Sticky Glassmorphic Header -->
     <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
@@ -142,6 +142,9 @@
               <p id="profile-objective" class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
                 Aspiring Data Science enthusiast with a strong foundation in programming and analytical skills. Eager to apply knowledge to solve real-world problems and contribute to innovative solutions at Flipkart while continuously learning and growing.
               </p>
+              <p id="profile-biography" class="text-slate-600 dark:text-slate-300 leading-relaxed text-base mt-4">
+                Aspiring Data Science enthusiast with a strong foundation in analytical skills. Eager to solve real-world problems and contribute to innovative solutions.
+              </p>
             </div>
 
             <!-- Interests & Languages Grid -->
@@ -153,7 +156,7 @@
                   <i class="fa-solid fa-language text-electric-500"></i>
                   <span>Languages</span>
                 </h3>
-                <div class="space-y-3">
+                <div id="languages-list" class="space-y-3">
                   <div>
                     <div class="flex justify-between text-sm font-medium mb-1">
                       <span>English</span>
@@ -181,7 +184,7 @@
                   <i class="fa-solid fa-heart text-red-500"></i>
                   <span>Interests</span>
                 </h3>
-                <div class="flex flex-wrap gap-2">
+                <div id="interests-list" class="flex flex-wrap gap-2">
                   <span class="px-3 py-1.5 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 text-xs font-medium rounded-lg hover:bg-electric-500/10 hover:text-electric-500 transition-colors cursor-default">
                     Data Science
                   </span>
@@ -255,13 +258,13 @@
             </div>
 
             <!-- Education Timeline -->
-            <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div id="education-panel" class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 class="text-xl font-heading font-semibold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
                 <i class="fa-solid fa-graduation-cap text-electric-500"></i>
                 <span>Education History</span>
               </h2>
               
-              <div class="pl-6 timeline-border relative space-y-8">
+              <div id="education-list" class="pl-6 timeline-border relative space-y-8">
                 
                 <!-- Timeline Item: Aditya University -->
                 <div class="timeline-item relative">
@@ -278,6 +281,13 @@
                     <i class="fa-solid fa-star"></i>
                     <span>CGPA (1st Semester): 8.7 / 10</span>
                   </div>
+                </div>
+                <div id="experience-panel" class="hidden bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                  <h2 class="text-xl font-heading font-semibold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-electric-500"></i>
+                    <span>Experience</span>
+                  </h2>
+                  <div id="experience-list" class="pl-6 timeline-border relative space-y-8"></div>
                 </div>
 
                 <!-- Future Roadmap placeholder for recruitment appeal -->
@@ -324,7 +334,7 @@
             <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
             <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
             <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
-            <a href="manage.html" class="text-electric-600 dark:text-electric-400 hover:underline">Manage Portfolio</a>
+            <a href="admin/login/" class="text-electric-600 dark:text-electric-400 hover:underline">Admin</a>
           </div>
         </div>
       </div>

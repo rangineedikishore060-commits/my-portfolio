@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Portfolio Dashboard</title>
+    <link rel="stylesheet" href="../admin.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><span class="brand-mark">RRK</span><span>Portfolio CMS</span></div>
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="Dashboard sections"></nav>
+        <div class="sidebar-bottom">
+          <a class="sidebar-link" href="../../index.html">View portfolio</a>
+          <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <button class="secondary-button mobile-menu-button" id="menu-button" type="button" aria-label="Toggle menu">Menu</button>
+            <h1 id="page-title">Dashboard</h1>
+            <p class="muted" id="welcome"></p>
+          </div>
+          <div class="top-actions">
+            <button class="primary-button" id="add-button" type="button">+ Add new</button>
+          </div>
+        </header>
+        <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
+        <div id="dashboard-content" hidden>
+          <section class="stats" id="stats" aria-label="Portfolio statistics"></section>
+          <section class="workspace">
+            <div class="panel">
+              <div class="panel-header"><h2 id="list-heading">Content</h2></div>
+              <label class="field" for="search">Search content
+                <input class="control search" id="search" type="search" placeholder="Search..." />
+              </label>
+              <div class="record-list" id="record-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 id="editor-heading">Select content</h2></div>
+              <form id="editor-form" class="admin-form"></form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+</html>

@@ -56,7 +56,7 @@
     <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+  <body data-portfolio-section="achievements" class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
     
     <!-- Sticky Glassmorphic Header -->
     <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
@@ -137,7 +137,7 @@
               <span>Key Achievements</span>
             </h2>
 
-            <div class="space-y-4">
+            <div id="achievement-items" class="space-y-4">
               
               <!-- Achievement 1: 8.7 CGPA -->
               <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 shadow-sm flex items-start gap-4 hover-lift">
@@ -178,12 +178,12 @@
             </h2>
 
             <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-350 leading-relaxed">
+              <p id="strength-intro" class="text-sm sm:text-base text-slate-600 dark:text-slate-350 leading-relaxed">
                 Key internal drivers that guide my teamwork, self-discipline, adaptiveness, and technical approach to corporate environments:
               </p>
               
               <!-- Tag Pills of Strengths -->
-              <div class="flex flex-wrap gap-2.5">
+              <div id="strength-items" class="flex flex-wrap gap-2.5">
                 <span class="skill-tag px-4 py-2 bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 font-semibold rounded-lg text-sm flex items-center gap-2 cursor-default">
                   <i class="fa-solid fa-bolt text-yellow-500 animate-pulse"></i> Quick Learner
                 </span>
@@ -206,13 +206,13 @@
                 <div class="flex items-start gap-3">
                   <i class="fa-solid fa-check text-emerald-500 text-sm mt-1"></i>
                   <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    <strong>Analytical Rigor:</strong> Approaching raw metrics with structural filtering to pinpoint actual drivers of change.
+                    <strong>Analytical Rigor:</strong> <span id="strength-analytical">Approaching raw metrics with structural filtering to pinpoint actual drivers of change.</span>
                   </p>
                 </div>
                 <div class="flex items-start gap-3">
                   <i class="fa-solid fa-check text-emerald-500 text-sm mt-1"></i>
                   <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    <strong>Corporate Readiness:</strong> Capable of syncing analytical datasets to provide business managers actionable dashboard reports.
+                    <strong>Corporate Readiness:</strong> <span id="strength-corporate">Capable of syncing analytical datasets to provide business managers actionable dashboard reports.</span>
                   </p>
                 </div>
               </div>
@@ -246,7 +246,7 @@
             <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
             <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
             <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
-            <a href="manage.html" class="text-electric-600 dark:text-electric-400 hover:underline">Manage Portfolio</a>
+            <a href="admin/login/" class="text-electric-600 dark:text-electric-400 hover:underline">Admin</a>
           </div>
         </div>
       </div>

@@ -35,6 +35,7 @@ function portfolioStaticAssets() {
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss(), portfolioStaticAssets()],
+    base: './',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -52,6 +53,10 @@ export default defineConfig(() => {
           achievements: path.resolve(__dirname, 'achievements.html'),
           contact: path.resolve(__dirname, 'contact.html'),
           manage: path.resolve(__dirname, 'manage.html'),
+          adminLoginAlias: path.resolve(__dirname, 'admin/login.html'),
+          adminDashboardAlias: path.resolve(__dirname, 'admin/dashboard.html'),
+          adminLogin: path.resolve(__dirname, 'admin/login/index.html'),
+          adminDashboard: path.resolve(__dirname, 'admin/dashboard/index.html'),
         },
       },
     },

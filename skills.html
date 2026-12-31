@@ -56,7 +56,7 @@
     <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+  <body data-portfolio-section="skills" class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
     
     <!-- Sticky Glassmorphic Header -->
     <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
@@ -128,7 +128,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <div id="skills-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           
           <!-- Category 1: Programming Skills -->
           <div class="bg-white dark:bg-navy-900 border border-slate-150 dark:border-navy-800 rounded-2xl p-6 sm:p-8 shadow-sm reveal-left space-y-6">
@@ -264,7 +264,7 @@
           <h3 class="text-xl font-heading font-semibold text-slate-800 dark:text-slate-100 mb-6 text-center">
             Interactive Competency Grid
           </h3>
-          <div class="flex flex-wrap justify-center gap-3">
+          <div id="skill-tags" class="flex flex-wrap justify-center gap-3">
             <span class="skill-tag px-4 py-2 bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default">
               <i class="fa-brands fa-python"></i> Python Programming
             </span>
@@ -319,7 +319,7 @@
             <a href="coding-profiles.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Profiles</a>
             <a href="achievements.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Achievements</a>
             <a href="contact.html" class="text-slate-500 dark:text-slate-400 hover:text-electric-500 transition-colors">Contact</a>
-            <a href="manage.html" class="text-electric-600 dark:text-electric-400 hover:underline">Manage Portfolio</a>
+            <a href="admin/login/" class="text-electric-600 dark:text-electric-400 hover:underline">Admin</a>
           </div>
         </div>
       </div>

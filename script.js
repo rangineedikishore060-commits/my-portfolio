@@ -54,25 +54,29 @@ function initializePortfolio() {
   // Setup scroll-triggered reveal animations
   setupScrollReveal();
 
-  // If on the coding profiles page, render stats and trigger count-up animation
-  if (document.getElementById("leetcode-easy-val")) {
-    renderCodingStats();
-  }
-
   // Setup form handling if on contact page
   if (document.getElementById("contact-form")) {
     setupContactForm();
   }
 
   loadAndRenderPortfolio()
-    .then(() => {
-      setupProjectsInteraction();
+    .then((data) => {
+      if (document.getElementById("leetcode-easy-val")) {
+        renderCodingStats(data.settings?.codingStats);
+      }
       if (document.getElementById("cert-lightbox")) setupCertificationsLightbox();
       setupScrollReveal();
     })
     .catch((error) => {
       console.error("Portfolio content could not be loaded.", error);
-      showToast("Portfolio content could not be loaded. Please try again later.");
+      const main = document.querySelector("main");
+      if (main) {
+        const message = document.createElement("p");
+        message.className = "mx-auto max-w-2xl px-4 py-16 text-center text-slate-600 dark:text-slate-300";
+        message.setAttribute("role", "alert");
+        message.textContent = `Portfolio content could not be loaded: ${error.message}`;
+        main.replaceChildren(message);
+      }
     });
 }
 
@@ -201,11 +205,11 @@ function setupScrollReveal() {
  * CODING PROFILES STATS LOADER & COUNT-UP
  * Sets up values from the top of this script and animates them.
  */
-function renderCodingStats() {
+function renderCodingStats(codingStats = CODING_STATS) {
   // Leetcode
-  const ltEasy = CODING_STATS.leetcode.easy;
-  const ltMed = CODING_STATS.leetcode.medium;
-  const ltHard = CODING_STATS.leetcode.hard;
+  const ltEasy = codingStats.leetcode?.easy ?? CODING_STATS.leetcode.easy;
+  const ltMed = codingStats.leetcode?.medium ?? CODING_STATS.leetcode.medium;
+  const ltHard = codingStats.leetcode?.hard ?? CODING_STATS.leetcode.hard;
   const ltTotal = ltEasy + ltMed + ltHard;
 
   document.getElementById("leetcode-total").setAttribute("data-target", ltTotal);
@@ -214,12 +218,12 @@ function renderCodingStats() {
   document.getElementById("leetcode-hard-val").innerText = ltHard;
 
   // CodeChef
-  document.getElementById("codechef-solved").setAttribute("data-target", CODING_STATS.codechef.problemsSolved);
-  document.getElementById("codechef-stars").innerText = CODING_STATS.codechef.starRating;
+  document.getElementById("codechef-solved").setAttribute("data-target", codingStats.codechef?.problemsSolved ?? CODING_STATS.codechef.problemsSolved);
+  document.getElementById("codechef-stars").innerText = codingStats.codechef?.starRating ?? CODING_STATS.codechef.starRating;
 
   // HackerRank
-  document.getElementById("hackerrank-solved").setAttribute("data-target", CODING_STATS.hackerrank.problemsSolved);
-  document.getElementById("hackerrank-badges").innerText = CODING_STATS.hackerrank.badgesEarned;
+  document.getElementById("hackerrank-solved").setAttribute("data-target", codingStats.hackerrank?.problemsSolved ?? CODING_STATS.hackerrank.problemsSolved);
+  document.getElementById("hackerrank-badges").innerText = codingStats.hackerrank?.badgesEarned ?? CODING_STATS.hackerrank.badgesEarned;
 
   // LeetCode bar widths
   const easyPct = Math.round((ltEasy / ltTotal) * 100) || 0;
@@ -280,53 +284,31 @@ function renderCodingStats() {
   }
 }
 
-/**
- * CONTACT FORM SUBMIT HANDLER (Mock Interface feedback)
- */
 function setupContactForm() {
   const form = document.getElementById("contact-form");
   const successMsg = document.getElementById("form-success-message");
   if (!form || !successMsg) return;
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    
-    // Simulate API sending delay
-    const submitBtn = form.querySelector("button[type='submit']");
-    const originalText = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = "<i class='fa-solid fa-circle-notch fa-spin mr-2'></i>Sending Message...";
-
-    setTimeout(() => {
-      // Hide form fields & show custom modern card success message
-      form.reset();
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-      
-      successMsg.classList.remove("hidden");
-      successMsg.classList.add("flex");
-      
-      // Auto-hide success message after 5 seconds
-      setTimeout(() => {
-        successMsg.classList.add("hidden");
-        successMsg.classList.remove("flex");
-      }, 6000);
-    }, 1500);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const recipient = document.querySelector("#contact-email strong")?.textContent.trim();
+    if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
+      showToast("The contact email address is not available.");
+      return;
+    }
+    const values = new FormData(form);
+    const subject = String(values.get("subject") || "Portfolio contact");
+    const body = [
+      `Name: ${values.get("name") || ""}`,
+      `Email: ${values.get("email") || ""}`,
+      "",
+      String(values.get("message") || ""),
+    ].join("\n");
+    window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    successMsg.textContent = "Your email application will open with your message ready to send.";
+    successMsg.classList.remove("hidden");
+    successMsg.classList.add("flex");
   });
-}
-
-/**
- * PROJECTS PAGE INTERACTIONS & LOGIC
- */
-function setupProjectsInteraction() {
-  // Let's add simple analytics or download loggers
-  const excelDownloadBtn = document.getElementById("pivot-project-download");
-  if (excelDownloadBtn) {
-    excelDownloadBtn.addEventListener("click", (e) => {
-      // Display a quick alert-toast confirming mock download triggers
-      showToast("Downloading mock 'pivot-tables-project.xlsx' template...");
-    });
-  }
 }
 
 /**
@@ -365,10 +347,15 @@ function setupCertificationsLightbox() {
     const certId = card.getAttribute("data-cert-id");
     const certDesc = card.getAttribute("data-cert-desc");
     const certImage = card.getAttribute("data-cert-image");
+    const certDocument = card.getAttribute("data-cert-document");
     const certVerify = card.getAttribute("data-cert-verify");
     const certBadge = card.getAttribute("data-cert-badge");
 
     // Populate data
+    if (!certImage && certDocument) {
+      window.open(certDocument, "_blank", "noopener,noreferrer");
+      return;
+    }
     img.src = certImage;
     img.alt = `${certTitle} Certificate Photo`;
     title.innerText = certTitle;
@@ -458,7 +445,11 @@ function showToast(message) {
 
   const toast = document.createElement("div");
   toast.className = "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-medium px-4 py-3 rounded-lg shadow-xl border border-slate-700/50 flex items-center gap-2 animate-bounce pointer-events-auto transition-all duration-300 transform translate-y-4 opacity-0";
-  toast.innerHTML = `<i class="fa-solid fa-circle-info text-sky-400"></i><span>${message}</span>`;
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-circle-info text-sky-400";
+  const text = document.createElement("span");
+  text.textContent = message;
+  toast.append(icon, text);
   
   container.appendChild(toast);
 

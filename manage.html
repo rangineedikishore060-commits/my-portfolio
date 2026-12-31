@@ -1,114 +1,13 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Manage Portfolio | Rangineedi Ratna Kishore</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta http-equiv="refresh" content="0; url=admin/login/" />
+    <title>Portfolio administrator sign in</title>
   </head>
-  <body class="manage-body">
-    <main class="editor-shell">
-      <a href="index.html" class="back-link">&lt; Back to portfolio</a>
-      <header class="editor-header">
-        <h1>Portfolio editor</h1>
-        <p>Edit your profile, add or update certificates, and manage projects.</p>
-      </header>
-
-      <section class="security-notice">
-        <h2>Private GitHub access</h2>
-        <p>
-          Create a fine-grained GitHub token for <strong>rangineedikishore060-commits/my-portfolio</strong> with
-          <strong>Contents: Read and write</strong> access. Enter it below only when enabling auto-commit.
-          The editor keeps it in memory for this visit and never saves it. Do not share the token.
-        </p>
-      </section>
-
-      <div id="editor-status" class="editor-status hidden" role="status" aria-live="polite"></div>
-      <div id="editor-loading" class="editor-loading">Loading portfolio data...</div>
-
-      <div id="editor" class="editor-sections hidden">
-        <section class="editor-panel">
-          <h2 class="panel-title">Profile</h2>
-          <form id="profile-form" class="editor-form editor-grid">
-            <label class="editor-label">Full name<input name="name" required class="editor-input" /></label>
-            <label class="editor-label">Profile badge<input name="badge" required class="editor-input" /></label>
-            <label class="editor-label">Headline<input name="headline" required class="editor-input" /></label>
-            <label class="editor-label">Location<input name="location" class="editor-input" /></label>
-            <label class="editor-label full-span">Introduction<textarea name="introduction" rows="2" required class="editor-input"></textarea></label>
-            <label class="editor-label full-span">Career objective<textarea name="objective" rows="3" required class="editor-input"></textarea></label>
-            <label class="editor-label">Email<input name="email" type="email" required class="editor-input" /></label>
-            <label class="editor-label">Phone<input name="phone" class="editor-input" /></label>
-            <label class="editor-label full-span">Profile photo URL<input name="photo" class="editor-input" placeholder="assets/images/profile-photo.jpg" /></label>
-            <label class="editor-label full-span">Upload a new profile photo<input name="photoFile" type="file" accept="image/*" class="editor-input file-input" /></label>
-            <button class="editor-button full-span" type="submit">Save profile changes</button>
-          </form>
-        </section>
-
-        <section class="editor-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Certificates</h2>
-            <div class="editor-toolbar">
-              <select id="certificate-select" class="editor-input editor-select" aria-label="Choose a certificate"></select>
-              <button id="new-certificate" class="editor-button" type="button">Add new</button>
-            </div>
-          </div>
-          <form id="certificate-form" class="editor-form editor-grid">
-            <label class="editor-label">Certificate name<input name="title" required class="editor-input" /></label>
-            <label class="editor-label">Issuer<input name="issuer" required class="editor-input" /></label>
-            <label class="editor-label">Date earned<input name="date" required class="editor-input" /></label>
-            <label class="editor-label">Credential ID<input name="credentialId" class="editor-input" /></label>
-            <label class="editor-label full-span">Description<textarea name="description" rows="3" required class="editor-input"></textarea></label>
-            <label class="editor-label full-span">Verification URL<input name="verifyUrl" type="url" class="editor-input" /></label>
-            <label class="editor-label full-span">Certificate image URL<input name="image" class="editor-input" placeholder="src/assets/images/certificate.png" /></label>
-            <label class="editor-label full-span">Upload certificate image<input name="imageFile" type="file" accept="image/*" class="editor-input file-input" /></label>
-            <label class="editor-label full-span">Badge image URL (optional)<input name="badge" class="editor-input" /></label>
-            <label class="editor-label full-span">Upload badge image (optional)<input name="badgeFile" type="file" accept="image/*" class="editor-input file-input" /></label>
-            <button class="editor-button" type="submit">Save certificate changes</button>
-            <button id="delete-certificate" class="editor-button editor-button-danger" type="button">Delete certificate</button>
-          </form>
-        </section>
-
-        <section class="editor-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Projects</h2>
-            <div class="editor-toolbar">
-              <select id="project-select" class="editor-input editor-select" aria-label="Choose a project"></select>
-              <button id="new-project" class="editor-button" type="button">Add new</button>
-            </div>
-          </div>
-          <form id="project-form" class="editor-form editor-grid">
-            <label class="editor-label">Project name<input name="title" required class="editor-input" /></label>
-            <label class="editor-label">Subtitle<input name="subtitle" class="editor-input" /></label>
-            <label class="editor-label">Category<input name="category" class="editor-input" /></label>
-            <label class="editor-label">Your role<input name="role" class="editor-input" /></label>
-            <label class="editor-label full-span">Description<textarea name="description" rows="3" required class="editor-input"></textarea></label>
-            <label class="editor-label full-span">Project image URL (optional)<input name="image" class="editor-input" /></label>
-            <label class="editor-label full-span">Upload project image<input name="imageFile" type="file" accept="image/*" class="editor-input file-input" /></label>
-            <label class="editor-label">Live project URL<input name="liveUrl" type="url" class="editor-input" /></label>
-            <label class="editor-label">Source code URL<input name="repositoryUrl" type="url" class="editor-input" /></label>
-            <label class="editor-label full-span">Download URL (optional)<input name="downloadUrl" class="editor-input" /></label>
-            <button class="editor-button" type="submit">Save project changes</button>
-            <button id="delete-project" class="editor-button editor-button-danger" type="button">Delete project</button>
-          </form>
-        </section>
-
-        <section class="editor-panel">
-          <h2 class="panel-title">Commit changes</h2>
-          <p class="panel-description">
-            Enabling auto-commit lets each saved profile, certificate, or project change create its own commit on the
-            <code>main</code> branch. GitHub Pages publishes after its deployment finishes.
-          </p>
-          <form id="commit-form" class="commit-form">
-            <label class="visually-hidden" for="github-token">Fine-grained GitHub token</label>
-            <input id="github-token" name="token" type="password" autocomplete="off" class="editor-input token-input" placeholder="Paste your fine-grained GitHub token" />
-            <button id="enable-auto-commit" class="editor-button" type="button">Enable auto-commit</button>
-            <button id="commit-button" class="editor-button" type="submit">Commit pending changes</button>
-          </form>
-          <p class="editor-note">The token stays in memory only and is cleared when you close or reload this page. Never add it to source files, storage, or a public issue.</p>
-        </section>
-      </div>
-    </main>
-    <script type="module" src="manage.js"></script>
+  <body>
+    <p>Opening the <a href="admin/login/">administrator sign-in</a> page...</p>
   </body>
 </html>
