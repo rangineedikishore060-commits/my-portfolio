@@ -13,7 +13,7 @@ The existing public pages are standalone HTML styled with Tailwind's CDN and
 multi-page site; `src/App.tsx` is an unused empty React shell, and although
 Express is a dependency there was no running Express backend. The original
 site stored editable portfolio content in a JSON file and published updates
-by committing them to GitHub. GitHub Pages is the current static host.
+by committing them to GitHub. The existing production site is hosted on Vercel.
 
 The new CMS keeps that frontend and host while moving editable content,
 authentication, and uploads to Supabase. The included Pages workflow builds
@@ -55,13 +55,11 @@ allowlisted administrator.
 
 ## Local development
 
-```sh
-npm ci
-```
-
-In PowerShell, copy the example environment file with
-`Copy-Item .env.example .env`, then set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY` in `.env`.
+Install dependencies with `npm ci`. In PowerShell, copy the example
+environment file to the repository root with
+`Copy-Item .env.example .env.local`, then set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in that root `.env.local` file. Vite does not load
+`src/.env.local` by default.
 
 Open the URL printed by Vite. The administrator pages are
 `/admin/login` and `/admin/dashboard` (trailing-slash URLs also work). If Supabase variables are unset, the
@@ -69,26 +67,39 @@ public pages show the existing static portfolio as a development fallback;
 dashboard sign-in and database edits stay unavailable until Supabase is
 configured.
 
-## GitHub Pages deployment
+## Vercel deployment
 
-The included [GitHub Actions workflow](./.github/workflows/deploy.yml) builds
-and deploys `dist/` to GitHub Pages. In the repository settings, set **Pages →
-Build and deployment → Source** to **GitHub Actions**. Add these repository
-Actions variables (Settings → Secrets and variables → Actions → Variables):
+The included [`vercel.json`](./vercel.json) builds this existing Vite
+multi-page site to `dist/`, redirects slashless admin URLs to their
+trailing-slash forms, and rewrites those routes to the existing login and
+dashboard HTML entries. It does not add a React SPA fallback that could mask
+missing public pages.
 
-- `VITE_SUPABASE_URL`: the Supabase project URL.
-- `VITE_SUPABASE_ANON_KEY`: the Supabase publishable/anon key. This browser key
-  is public by design; row-level security, not key secrecy, protects writes.
+In the **existing Vercel project** (do not create a second project), verify
+that its Git repository is this repository, its production branch is `main`,
+its root directory is the repository root, and its build/output settings are
+`npm run build` and `dist`. Add these environment variables to the existing
+project for the Production environment (and Preview/Development if needed):
 
-Push to `main` (or run the workflow manually) to deploy. This initial code and
-configuration deployment is required once. Afterwards, adding or editing
-content in `/admin/dashboard/` writes directly to Supabase and appears on the
-public site without a code change or redeployment.
+- `VITE_SUPABASE_URL`: the URL shown in Supabase Project Settings → API.
+- `VITE_SUPABASE_ANON_KEY`: the public anon/publishable key from the same page.
 
-For Vercel or another static host, set the same two `VITE_` environment
-variables for the production build and deploy the generated `dist/` directory.
-No paid services are required for this setup; the free tiers have provider
-quotas and may pause inactive projects.
+The anon/publishable key is intended for browser use; never configure a
+service-role/secret key as a `VITE_` variable. Save the variables and redeploy
+the existing Vercel project so Vite embeds them in the build. Pushes to `main`
+will deploy automatically when the existing Git integration is connected.
+Do not change the existing production domain.
+
+After deployment, test `/admin/login`, `/admin/login/`,
+`/admin/dashboard`, and `/admin/dashboard/` by direct navigation and refresh.
+The admin pages use Supabase Auth and the database allowlist; Vercel does not
+need a second login system. The public portfolio should remain publicly
+accessible; if Vercel Deployment Protection redirects the production domain
+to a Vercel sign-in page, review that setting in the existing project's
+deployment protection settings. Preview deployments may remain protected.
+
+No paid services are required by this setup; free tiers have provider quotas
+and may pause inactive projects.
 
 ## Dashboard
 
